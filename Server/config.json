@@ -1,0 +1,129 @@
+{
+  "enabled": true,
+  "fallbackLossPercent": 55,
+  "minLossPercentOnBody": 25,
+  "minLossPercentHidden": 8,
+  "maxLossPercent": 95,
+  "simulationRuns": 400,
+  "snapshotMaxAgeSeconds": 900,
+  "decisionMaxAgeDays": 30,
+  "alwaysLogReasoning": false,
+  "killer": {
+    "roles": {
+      "pmc": {
+        "lootChance": 0.95,
+        "extractChance": 0.75
+      },
+      "scav": {
+        "lootChance": 0.7,
+        "extractChance": 0.6
+      },
+      "raider": {
+        "lootChance": 0.5,
+        "extractChance": 0.5
+      },
+      "rogue": {
+        "lootChance": 0.4,
+        "extractChance": 0.4
+      },
+      "boss": {
+        "lootChance": 0.1,
+        "extractChance": 0.25
+      },
+      "follower": {
+        "lootChance": 0.2,
+        "extractChance": 0.3
+      },
+      "cultist": {
+        "lootChance": 0.3,
+        "extractChance": 0.3
+      },
+      "other": {
+        "lootChance": 0.3,
+        "extractChance": 0.4
+      }
+    },
+    "extractAtZeroHealthFactor": 0.55,
+    "farDistance": 120,
+    "farLootMultiplier": 0.6,
+    "reachAroundBody": 10,
+    "swapIntoEmptySlot": 0.85,
+    "upgradeValueRatio": 1.3,
+    "swapWhenUpgrade": 0.7,
+    "swapWhenNotUpgrade": 0.08,
+    "greed": 1,
+    "stripLeftWeaponChance": 0.6
+  },
+  "laterLooters": {
+    "baseDiscoveryPerMinute": 0.035,
+    "maxMinutesConsidered": 45,
+    "perNearbyContainer": 0.06,
+    "perNearbyLooseLoot": 0.02,
+    "extractBonus": 0.8,
+    "extractFadeMetres": 80,
+    "perNearbyPlayer": 0.25,
+    "referenceAlivePlayers": 12,
+    "bodyExposure": 1,
+    "groundExposure": 0.6,
+    "minVisibility": 0.15,
+    "foliageMultiplier": 0.35,
+    "indoorsMultiplier": 1.15,
+    "extractChance": 0.6,
+    "freeCells": 14,
+    "swapBackpackChance": 0.4,
+    "swapArmorOrRigChance": 0.45,
+    "takeWeaponChance": 0.6,
+    "stripLeftWeaponChance": 0.5
+  },
+  "desire": {
+    "minValuePerCell": 1500,
+    "maxValuePerCell": 40000,
+    "minTotalValue": 10000,
+    "maxTotalValue": 400000,
+    "minDesire": 0.05
+  },
+  "attachments": {
+    "minRoublePriceToBeTaken": 15000,
+    "stripChance": 0.6
+  },
+  "mapTraffic": {
+    "factory4_day": 1.6,
+    "factory4_night": 1.5,
+    "laboratory": 1.4,
+    "labyrinth": 1.3,
+    "sandbox": 1.4,
+    "sandbox_high": 1.4,
+    "rezervbase": 1.2,
+    "interchange": 1.2,
+    "tarkovstreets": 1.2,
+    "bigmap": 1,
+    "lighthouse": 0.9,
+    "shoreline": 0.9,
+    "woods": 0.7
+  },
+  "containerSearchRates": {
+    "default": 0.8,
+    "Weapon box": 1,
+    "Jacket": 0.95,
+    "Safe": 1,
+    "Bank safe": 1,
+    "PC block": 0.9,
+    "Duffle bag": 0.9,
+    "Plastic suitcase": 0.95,
+    "Toolbox": 0.85,
+    "Drawer": 0.85,
+    "Medcase": 0.85,
+    "Medbag SMU06": 0.85,
+    "Cash register": 0.75,
+    "Grenade box": 0.8,
+    "Wooden ammo box": 0.8,
+    "Wooden crate": 0.75,
+    "Box full of junk": 0.5,
+    "Dead Scav": 0.9,
+    "Scav body": 0.9,
+    "PMC body": 0.95,
+    "Buried barrel cache": 0.45,
+    "Ground cache": 0.4,
+    "Common fund stash": 0.6
+  }
+}

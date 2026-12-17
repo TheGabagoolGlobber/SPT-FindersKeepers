@@ -1,0 +1,8 @@
+# Harmony targets of FindersKeepers.Client (check after every SPT update)
+method EFT.BaseLocalGame`1 GameEnd profileId exitStatus exitName delay
+method EFT.BaseLocalGame`1 GetLostInsuredItems
+prop   EFT.BaseLocalGame`1 Profile
+prop   EFT.Player KillerId
+field  EFT.Interactive.Corpse PlayerProfileID
+field  EFT.GameWorld LootList
+field  EFT.GameWorld AllAlivePlayersList

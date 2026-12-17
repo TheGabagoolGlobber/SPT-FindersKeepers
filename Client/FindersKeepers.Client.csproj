@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    SPT 4.1.x BepInEx client plugin. Compiles against the user's real game DLLs.
+      Windows:  dotnet build -c Release -p:GameDir="C:\Games\SPT 4.1"
+      Sandbox:  dotnet build -c Release -p:RefsDir=/path/to/staged/dlls   (all DLLs in one folder)
+    Output: bin/Release/netstandard2.1/<AssemblyName>.dll -> <SPT root>/BepInEx/plugins/
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>FindersKeepers.Client</AssemblyName>
+    <RootNamespace>FindersKeepers.Client</RootNamespace>
+    <Version>1.0.0</Version>
+    <DebugType>none</DebugType>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Games\SPT 4.1</GameDir>
+    <ManagedDir>$(GameDir)\EscapeFromTarkov_Data\Managed</ManagedDir>
+    <BepInExCore>$(GameDir)\BepInEx\core</BepInExCore>
+    <SptPlugins>$(GameDir)\BepInEx\plugins\spt</SptPlugins>
+    <ManagedDir Condition="'$(RefsDir)' != ''">$(RefsDir)</ManagedDir>
+    <BepInExCore Condition="'$(RefsDir)' != ''">$(RefsDir)</BepInExCore>
+    <SptPlugins Condition="'$(RefsDir)' != ''">$(RefsDir)</SptPlugins>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Game + Unity (add more UnityEngine.*Module as the compiler asks for them) -->
+    <Reference Include="Assembly-CSharp" HintPath="$(ManagedDir)\Assembly-CSharp.dll" Private="False" />
+    <Reference Include="Comfort" HintPath="$(ManagedDir)\Comfort.dll" Private="False" />
+    <Reference Include="Comfort.Unity" HintPath="$(ManagedDir)\Comfort.Unity.dll" Private="False" />
+    <Reference Include="UnityEngine" HintPath="$(ManagedDir)\UnityEngine.dll" Private="False" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(ManagedDir)\UnityEngine.CoreModule.dll" Private="False" />
+    <Reference Include="UnityEngine.PhysicsModule" HintPath="$(ManagedDir)\UnityEngine.PhysicsModule.dll" Private="False" />
+    <Reference Include="UnityEngine.AIModule" HintPath="$(ManagedDir)\UnityEngine.AIModule.dll" Private="False" />
+    <Reference Include="Sirenix.Serialization" HintPath="$(ManagedDir)\Sirenix.Serialization.dll" Private="False" />
+    <Reference Include="ItemComponent.Types" HintPath="$(ManagedDir)\ItemComponent.Types.dll" Private="False" />
+    <Reference Include="DissonanceVoip" HintPath="$(ManagedDir)\DissonanceVoip.dll" Private="False" />
+    <Reference Include="Newtonsoft.Json" HintPath="$(ManagedDir)\Newtonsoft.Json.dll" Private="False" />
+    <!-- BepInEx + Harmony -->
+    <Reference Include="BepInEx" HintPath="$(BepInExCore)\BepInEx.dll" Private="False" />
+    <Reference Include="0Harmony" HintPath="$(BepInExCore)\0Harmony.dll" Private="False" />
+    <!-- SPT client libs -->
+    <Reference Include="spt-reflection" HintPath="$(SptPlugins)\spt-reflection.dll" Private="False" />
+    <Reference Include="spt-common" HintPath="$(SptPlugins)\spt-common.dll" Private="False" />
+  </ItemGroup>
+
+</Project>

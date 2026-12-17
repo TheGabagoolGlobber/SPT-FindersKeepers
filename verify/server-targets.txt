@@ -1,0 +1,5 @@
+# Harmony targets of the FindersKeepers server mod
+method SPTarkov.Server.Core.Services.InRaid.LocationLifecycleService HandleInsuredItemLostEvent sessionId preRaidPmcProfile request locationName
+method SPTarkov.Server.Core.Controllers.InsuranceController ProcessRegularItems insured toDelete parentAttachmentsMap
+method SPTarkov.Server.Core.Controllers.InsuranceController ProcessAttachments mainParentToAttachmentsMap itemsMap insuredTraderId toDelete
+method SPTarkov.Server.Core.Controllers.InsuranceController FindItemsToDelete rootItemParentId insured
